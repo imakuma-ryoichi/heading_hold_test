@@ -1,0 +1,27 @@
+```gitignore
+# ROS2 build artifacts
+build/
+install/
+log/
+
+# Colcon metadata
+.colcon/
+
+# VS Code
+.vscode/
+
+# CLion
+.idea/
+
+# Vim swap
+*.swp
+*.swo
+
+# Backup files
+*~
+
+# Python cache
+__pycache__/
+*.pyc
+```
+
