@@ -3,19 +3,15 @@
 PKG := heading_hold
 LAUNCH := heading_hold.launch.py
 
-JOBS := $(shell nproc)
-
-BUILD_CMD := colcon build --symlink-install --parallel-workers $(JOBS)
+JOBS ?= 4
 
 build:
-	$(BUILD_CMD)
+	colcon build --symlink-install --parallel-workers $(JOBS)
 
-launch: build
-	bash -c "source install/setup.bash && ros2 launch $(PKG) $(LAUNCH)"
+launch:
+	bash -c "source /opt/ros/humble/setup.bash && source install/setup.bash && ros2 launch $(PKG) $(LAUNCH)"
 
 clean:
 	rm -rf build install log
 
-rebuild:
-	$(MAKE) clean
-	$(MAKE) build
+rebuild: clean build
