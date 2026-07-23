@@ -1,9 +1,8 @@
 #include <rclcpp/rclcpp.hpp>
 #include <geometry_msgs/msg/twist.hpp>
-#include <sensor_msgs/msg/imu.hpp>
-#include <tf2/utils.hpp>
-#include <tf2_geometry_msgs/tf2_geometry_msgs.hpp>
+#include <std_msgs/msg/float32.hpp>
 #include <cmath>
+#include <chrono>
 
 namespace
 {
@@ -43,8 +42,8 @@ public:
       "/cmd_vel_raw", 1,
       std::bind(&HeadingHoldNode::rawVelocityCallback, this, std::placeholders::_1));
 
-    imu_sub_ = this->create_subscription<sensor_msgs::msg::Imu>(
-      "/imu/data", 1,
+    imu_sub_ = this->create_subscription<std_msgs::msg::Float32>(
+      "/imu/yaw", 1,
       std::bind(&HeadingHoldNode::imuCallback, this, std::placeholders::_1));
 
     corrected_vel_pub_ = this->create_publisher<geometry_msgs::msg::Twist>("/cmd_vel", 10);
@@ -75,9 +74,9 @@ private:
     latest_raw_vel_ = *msg;
   }
 
-  void imuCallback(const sensor_msgs::msg::Imu::SharedPtr msg)
+  void imuCallback(const std_msgs::msg::Float32::SharedPtr msg)
   {
-    current_yaw_ = tf2::getYaw(msg->orientation);
+    current_yaw_ = msg->data;
 
     if (!has_imu_) {
       target_yaw_ = current_yaw_;
@@ -128,7 +127,7 @@ private:
   }
 
   rclcpp::Subscription<geometry_msgs::msg::Twist>::SharedPtr raw_vel_sub_;
-  rclcpp::Subscription<sensor_msgs::msg::Imu>::SharedPtr imu_sub_;
+  rclcpp::Subscription<std_msgs::msg::Float32>::SharedPtr imu_sub_;
   rclcpp::Publisher<geometry_msgs::msg::Twist>::SharedPtr corrected_vel_pub_;
 };
 

@@ -25,7 +25,7 @@ public:
         0x28
         );
 
-    this->declare_parameter<int>("pub_interval", 20);
+    this->declare_parameter<int>("pub_interval", 10);
 
     dev_ = this->get_parameter("bno055.i2c.device") .as_string();
     addr_ = static_cast<uint8_t>(this->get_parameter("bno055.i2c.address").as_int());
@@ -48,7 +48,7 @@ public:
 
 
 
-    imu_pub_ = this->create_publisher<std_msgs::msg::Float32>("imu_yaw", 10);
+    imu_pub_ = this->create_publisher<std_msgs::msg::Float32>("/imu/yaw", pub_interval_);
 
     timer_ = this->create_wall_timer(
         std::chrono::milliseconds(pub_interval_),
