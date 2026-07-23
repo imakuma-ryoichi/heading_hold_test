@@ -8,8 +8,7 @@ def generate_launch_description():
             package='heading_hold',
             executable='bno055_node',
             name='bno055_node',
-            output='screen',
-            parameters=['config/bno055.yaml']
+            output='screen'
         ),
 
         Node(
