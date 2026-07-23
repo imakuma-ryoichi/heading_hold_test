@@ -1,5 +1,3 @@
-rebuild: clean buil
-
 .PHONY: build launch clean rebuild
 
 PKG := heading_hold
