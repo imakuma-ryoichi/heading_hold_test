@@ -18,7 +18,3 @@ make
 ```bash
 make launch
 ```
-```
-
-```
-```
