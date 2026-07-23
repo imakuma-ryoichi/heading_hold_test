@@ -6,7 +6,7 @@
 
 #include "imu_bno055/bno055.hpp"
 #include "imu_bno055/bno055_reg.hpp"
-
+#include "imu_bno055/bno055_config.hpp"
 
 
 class BNO055Node: public rclcpp::Node
@@ -31,7 +31,8 @@ public:
     addr_ = static_cast<uint8_t>(this->get_parameter("bno055.i2c.address").as_int());
     pub_interval_ = this->get_parameter("pub_interval").as_int();
 
-    imu_ = std::make_unique<BNO055>(dev_, addr_);
+    auto config = loadConfig("config/bno055.yaml");
+    imu_ = std::make_unique<BNO055>(config);
 
     if (!imu_->init()) {
       RCLCPP_ERROR(
