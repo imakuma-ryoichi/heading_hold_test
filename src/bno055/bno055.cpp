@@ -18,7 +18,6 @@ BNO055::BNO055(const BNO055Config& config)
 
 bool BNO055::init() 
   {
-
     //二度読み込み防止
   if (fd_ >= 0) return false;
 
@@ -148,7 +147,7 @@ bool BNO055::readReg(BNO055Reg reg, uint8_t& out_value)
   }
 
 
-uint8_t BNO055::toUnit(const UnitConfig& unit)
+uint8_t BNO055::toUnit(const UnitConfig& unit) const noexcept
 {
     return 
         toUint8(unit.euler.unit) |
@@ -176,7 +175,7 @@ bool BNO055::writeInt16(uint8_t lsb_reg, int16_t raw_value)
 
 }
 
-int16_t BNO055::combineInt16(uint8_t lsb, uint8_t msb)
+int16_t BNO055::combineInt16(uint8_t lsb, uint8_t msb) const noexcept
 {
     return 
       static_cast<int16_t>(
@@ -188,21 +187,10 @@ int16_t BNO055::combineInt16(uint8_t lsb, uint8_t msb)
 bool BNO055::readIMUData(IMUData& data) 
 {
 
-  if (!readAcceleration(data.acceleration)) {
-    return false;
-  }
-
-  if (!readGyroscope(data.gyroscope)) {
-    return false;
-  }
-
-  if (!readQuaternion(data.quaternion)) {
-    return false;
-  }
-  
-  if (!readEuler(data.euler)) {
-    return false;
-  }
+  if (!readAcceleration(data.acceleration)) return false;
+  if (!readGyroscope(data.gyroscope)) return false;
+  if (!readQuaternion(data.quaternion)) return false;
+  if (!readEuler(data.euler)) return false;
 
   return true;
 }
